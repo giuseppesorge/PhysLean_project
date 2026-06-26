@@ -38,6 +38,8 @@ Every lesson is grounded in a real rejected PR. Maintainer/sole-merger is **jsto
 
 - **A PR existing proves nothing landed.** Self-closes here carry no closing comment → verify in the live `.lean`/`.yaml` files before claiming a lemma is "already golfed/cleaned" or building on it. — Fin.lean still has the 69-line case-bash (#1255 abandoned); InsertIdx.lean still requires `h : n < m` (#1264 abandoned); Canonical/MicroCanonical API-maps absent (#1266/#1267).
 
+- **`shake` / transitive-import suggestions are FALSE POSITIVES here — build-verify before trusting.** PhysLean uses the new Lean module system (`module` + `public import`), which confuses `lake exe shake` (lint_all step 7). It flags imports as *"transitive imports (please remove them)"* across dozens of files, but removing them **breaks the build** — the symbols genuinely come from those imports. Verified 2026-06-26: removing `Mathlib…Measure.Haar.InnerProductSpace` from `SpaceAndTime/Space/Module.lean` → `Unknown constant LinearIsometryEquiv.measurePreserving`; `…Calculus.FDeriv.Symmetric` from `Space/Derivatives/Basic.lean` → `Unknown identifier IsSymmSndFDerivAt.eq`; `…SpecificCodomains.WithLp` from `Space/DistOfFunction.lean` → `Unknown identifier MeasureTheory.eval_integral_piLp`. **Do NOT open import-removal PRs from shake output** — it is advisory noise here; a real fix would mean fixing shake or curating `scripts/physlibNoShake.json`, which needs maintainer coordination. Always `lake build` after any import edit.
+
 ## Pre-PR checklist (avoid these rejections)
 - [ ] Grep tracker (open **and** recently-closed) for the exact lemma/file → abort or coordinate if in flight.
 - [ ] Confirm not already done: grep the live files; a closed PR ≠ landed.
