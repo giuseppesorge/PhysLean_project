@@ -1,0 +1,17 @@
+refactor(Mathematics): remove erws from LieTrace
+
+Replace all six `erw` calls in
+Physlib/Mathematics/DataStructures/Matrix/LieTrace.lean with `rw`:
+- four are plain `erw`->`rw` swaps, normalizing a `star`/`↑` coercion via
+  `Unitary.coe_star` and an `algebraMap`/`ofReal` coercion via
+  `Complex.coe_algebraMap` so `rw` matches syntactically;
+- the remaining two are removed by restating the private, single-use local
+  helper `map_tsum` over a `RingHom` (`→+*`) instead of an `AddMonoidHom`
+  (`→+`), so `Matrix.map_pow`/`Matrix.map_smul` apply by plain `rw`.
+
+No public statement is changed; only the private `map_tsum` helper's
+signature and proof-internal tactics. Builds clean.
+
+Toward #385.
+
+Co-authored-by: Claude Opus 4.8 <no-reply+claude-opus-4-8@anthropic.com>

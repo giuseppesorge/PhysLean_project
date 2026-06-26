@@ -31,6 +31,7 @@ is saved here: the reusable skill, the research on the project's quality bar, an
 |---|---|---|
 | [#353](https://github.com/leanprover-community/physlib/issues/353) | Remove `multiGoal` warnings in `Mathematics/InnerProductSpace/Basic.lean` | ✅ verified (41→0), committed (`716c428`), pushed to fork branch `multigoal-innerproductspace-basic` — pending PR |
 | #353 follow-up | DRY refactor: extract symmetric `bound` helper (`isBoundedBilinearMap_inner'`), 57→38 LOC | ✅ verified + adversarially reviewed (both PASS), committed (`7f98ac7`) on `refactor-innerproductspace-bound-symmetry` — **stacked on #353**, open after it merges |
+| [#385](https://github.com/leanprover-community/physlib/issues/385) | Remove `erw`s from `Mathematics/DataStructures/Matrix/LieTrace.lean` | ✅ verified (6/6 erws → rw, full build green, linters clean), committed (`340a7b5`) on `remove-erw-lietrace` — pending push → PR |
 | transitive-imports | `shake` cleanup of redundant imports | ❌ investigated & abandoned — `shake` gives false positives under the module system (removals break the build). See `contributions/abandoned-transitive-imports/`. |
 
 Fork: `giuseppesorge/physlib` (of `leanprover-community/physlib`). See `contributions/` for patches and ready PRs.
