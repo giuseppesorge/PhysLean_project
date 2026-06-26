@@ -29,6 +29,7 @@ is saved here: the reusable skill, the research on the project's quality bar, an
 
 | Issue | Task | Status |
 |---|---|---|
-| [#353](https://github.com/HEPLean/PhysLean/issues/353) | Remove `multiGoal` warnings in `Mathematics/InnerProductSpace/Basic.lean` | ✅ edit complete & verified (41→0 warnings, builds clean) — pending human review → commit → PR |
+| [#353](https://github.com/leanprover-community/physlib/issues/353) | Remove `multiGoal` warnings in `Mathematics/InnerProductSpace/Basic.lean` | ✅ verified (41→0), committed (`716c428`), pushed to fork branch `multigoal-innerproductspace-basic` — pending PR |
+| #353 follow-up | DRY refactor: extract symmetric `bound` helper (`isBoundedBilinearMap_inner'`), 57→38 LOC | ✅ verified + adversarially reviewed (both PASS), committed (`7f98ac7`) on `refactor-innerproductspace-bound-symmetry` — **stacked on #353**, open after it merges |
 
-See `contributions/issue-353-multigoal-innerproductspace/` for the patch and the ready PR.
+Fork: `giuseppesorge/physlib` (of `leanprover-community/physlib`). See `contributions/` for patches and ready PRs.

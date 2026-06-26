@@ -1,0 +1,13 @@
+refactor(mathematics): extract symmetric bound helper in InnerProductSpace/Basic
+
+Deduplicate the `bound` proof of `isBoundedBilinearMap_inner'`: its two
+`have h1`/`have h2` blocks were identical up to the `x ↔ y` symmetry, so
+extract a single local helper `key (z : E) : |‖z‖₂| ≤ √ d * ‖z‖` and
+instantiate it at `x` and `y`. Discharge the remaining positivity side
+goals with `positivity`. No lemma statement is changed; the proof shrinks
+from 57 to 38 LOC (under the 50-LOC guideline), with zero multiGoal /
+longLine warnings.
+
+Follow-up to #353.
+
+Co-authored-by: Claude Opus 4.8 <no-reply+claude-opus-4-8@anthropic.com>
