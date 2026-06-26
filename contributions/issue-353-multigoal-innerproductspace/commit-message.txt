@@ -1,0 +1,16 @@
+style(mathematics): focus goals in InnerProductSpace/Basic
+
+Focus post-split goals with `·` bullets to clear the
+`linter.style.multiGoal` warnings in
+Physlib/Mathematics/InnerProductSpace/Basic.lean.
+
+The edits are confined to two tactic blocks — the proofs of
+`inner_sum'` and `isBoundedBilinearMap_inner'`. No lemma statement,
+binder, type, definition, or docstring is changed; only `·` focusing
+bullets and indentation are added (no tactic is added or removed). The
+file builds with `set_option linter.style.multiGoal true` and reports
+zero warnings (41 on master, 0 after).
+
+Toward #353.
+
+Co-authored-by: Claude Opus 4.8 <no-reply+claude-opus-4-8@anthropic.com>
