@@ -23,8 +23,11 @@ All warnings live in two proofs; only their tactic blocks are reformatted (one `
 - No `sorry`/`admit` introduced.
 
 ## Note for the reviewer
-The `bound` proof of `isBoundedBilinearMap_inner'` is ~55 LOC (over the AGENTS.md 50-LOC guideline) with
-extractable inequality side-goals (`h1`/`h2`). I kept this PR strictly formatting-only to mirror #1277;
-happy to follow up with a scoped `refactor` PR extracting those side-lemmas if you'd like.
+The `bound` proof of `isBoundedBilinearMap_inner'` is ~57 LOC (over the AGENTS.md 50-LOC guideline). Its
+two `have` blocks (`h1` for `x`, `h2` for `y`) are identical up to the `x ↔ y` symmetry, so they could be
+factored into a single helper `∀ z : E, |‖z‖₂| ≤ √ d * ‖z‖` (then `h1 := key x`, `h2 := key y`) — which
+would also bring the proof under 50 LOC. I kept this PR strictly formatting-only to mirror #1277 (no logic
+change / no statement change), and am happy to follow up with a scoped `refactor` PR doing that extraction
+if you'd like.
 
 Toward #353.

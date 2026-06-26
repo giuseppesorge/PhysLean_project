@@ -31,6 +31,11 @@ All warnings lived in two declarations:
 > Note: the dashboard/issue references **37** warnings; the live count on current master is **41**
 > (a Mathlib-bump artifact). The target is simply *zero* warnings.
 
+## Quality / DRY review
+- **Formatting quality:** minimal, idiomatic `·`-bullet structure (mirrors #1277), 2-space indentation, no tactic added/removed, no new duplication introduced. ✅
+- **DRY finding (deferred):** the `h1`/`h2` `have` blocks in `isBoundedBilinearMap_inner'` are identical up to the `x ↔ y` symmetry (~15 duplicated lines). `AGENTS.md` flags exactly this ("symmetry/duality → prove one direction as a lemma"). Extracting a helper `∀ z, |‖z‖₂| ≤ √ d * ‖z‖` would remove the duplication and bring the proof < 50 LOC. **Not done here** — it changes proof logic, which would be scope creep in a formatting-only PR (the top rejection cause). Offered as a follow-up `refactor` PR in the description.
+- **Pre-existing nits left untouched (out of scope):** `lemma inner_sum'{ι ...}` missing a space before `{`; the missing `## A.` section header; the lone `erw` at line 316.
+
 ## Deliberately OUT of scope (separate PRs)
 - The lone `erw` at line 316 in `inner_self_eq_zero'` → belongs to the `erw`-removal effort ([#385](https://github.com/HEPLean/PhysLean/issues/385)).
 - The pre-existing missing `## A.` section header.
