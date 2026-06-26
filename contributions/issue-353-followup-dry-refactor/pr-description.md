@@ -4,7 +4,7 @@ Deduplicates the `bound` proof of `isBoundedBilinearMap_inner'` in
 were identical up to the `x ↔ y` symmetry, so they are replaced by a single local helper
 `key (z : E) : |‖z‖₂| ≤ √ d * ‖z‖` instantiated at `x` and `y`. No lemma statement is changed.
 
-> Stacked on #353 (which clears the `multiGoal` warnings in this file). Best reviewed/merged after #353.
+> Builds on #353 (merged 2026-06-26, PR #1289), which cleared the `multiGoal` warnings in this file.
 
 ## Changes
 | What | Detail |

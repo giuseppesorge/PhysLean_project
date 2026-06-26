@@ -1,6 +1,6 @@
 # Follow-up — DRY refactor of `isBoundedBilinearMap_inner'` (`bound` proof)
 
-**Branch:** `refactor-innerproductspace-bound-symmetry` (built on top of the #353 branch `multigoal-innerproductspace-basic`).
+**Branch:** `refactor-bound-symmetry` (off `master`, rebased after #353 merged) · **Commit:** `b638ec7`.
 **File:** `Physlib/Mathematics/InnerProductSpace/Basic.lean`
 **Type:** `refactor` — deduplicate the `bound` proof. **Stacked on [#353](https://github.com/leanprover-community/physlib/issues/353).**
 
@@ -25,12 +25,10 @@ No lemma statement is changed. Proof **57 → 38 LOC** (now under the AGENTS.md 
 - **Behavior-equivalence:** no semantic difference found. `key x`/`key y` reconstruct types character-identical to the old `h1`/`h2`; downstream `mul_le_mul_of_nonneg h1 h2` depends only on those types and the goal; `(h z)` valid for generic `z` exactly as `(h x)`/`(h y)`; shared `simp_all` at the same point; proof-irrelevance makes the application term interchangeable.
 - **Quality/idiom:** the AGENTS.md-endorsed "general-then-specialize" abstraction; local `have` is correct (closes over proof-local `d`/`h`, not reusable API); `lemma` not `theorem`; tiny single-concept diff. The `positivity` tweaks and binder form (`have key (z : E)`) were applied per the review to make it "clearly tight."
 
-## ⚠️ Sequencing (important — from the rejected-PR lessons)
-This PR is **stacked on #353** (it edits the same proof #353 reformats). Per the lessons (*"don't open a PR
-blocked on another; wait for the dependency to merge, then submit on top"*):
-- **Recommended:** open this **after #353 merges** — then rebase onto `master` so the PR shows only `+6/−25`.
-- Alternatively open now as a **draft** clearly marked *"stacked on #353"*.
-- The branch is pushed as a backup either way.
+## Sequencing — resolved
+#353 (PR #1289) is **MERGED** (2026-06-26). This branch was rebased onto the updated `master`, so it is now
+**independent and ready to open** — the PR shows only the `+6/−25` refactor. (Per the rejected-PR lessons,
+we deliberately waited for #353 to merge rather than opening a blocked/stacked PR.)
 
 ## Files
 - `refactor_bound_symmetry.patch` — the isolated refactor diff (vs the #353 branch).
