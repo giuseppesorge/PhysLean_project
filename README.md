@@ -32,6 +32,7 @@ is saved here: the reusable skill, the research on the project's quality bar, an
 | [#353](https://github.com/leanprover-community/physlib/issues/353) | Remove `multiGoal` warnings in `Mathematics/InnerProductSpace/Basic.lean` | ✅ verified (41→0), committed (`716c428`), pushed to fork branch `multigoal-innerproductspace-basic` — pending PR |
 | #353 follow-up | DRY refactor: extract symmetric `bound` helper (`isBoundedBilinearMap_inner'`), 57→38 LOC | ✅ verified + adversarially reviewed; rebased onto merged master, committed (`b638ec7`) on `refactor-bound-symmetry` — **ready to open** (no longer blocked) |
 | [#385](https://github.com/leanprover-community/physlib/issues/385) | Remove `erw`s from `Mathematics/DataStructures/Matrix/LieTrace.lean` | 🟡 **PR #1296 OPEN**, scoped to **4 clean erw→rw swaps** (zero statement change) after a pre-open audit flagged the `map_tsum` restate; 2 erws left for follow-up. Pending squash + force-push update. |
+| #385 (2nd file) | Remove `erw`s from `Mathematics/VariationalCalculus/HasVarAdjDeriv.lean` | ✅ 2 clean erw→rw swaps, **pre-PR audit PASS** (gate: audit before opening), committed (`629516a`) on `remove-erw-hasvaradjderiv` — pending push → PR |
 | transitive-imports | `shake` cleanup of redundant imports | ❌ investigated & abandoned — `shake` gives false positives under the module system (removals break the build). See `contributions/abandoned-transitive-imports/`. |
 
 Fork: `giuseppesorge/physlib` (of `leanprover-community/physlib`). See `contributions/` for patches and ready PRs.

@@ -1,0 +1,15 @@
+refactor(Mathematics): remove erws from HasVarAdjDeriv
+
+Replace two `erw` calls with `rw` in
+Physlib/Mathematics/VariationalCalculus/HasVarAdjDeriv.lean: `fderiv_add`
+and `fderiv_const_smul` match by plain `rw` (the bundled forms exist in the
+pinned mathlib), so the `erw`s were unnecessary. No statement is changed.
+
+Two `erw`s remain and are intentionally out of scope: one
+(`fderiv_uncurry_comp_fst`) would require restating a shared named helper in
+another file, and one (`erw [h1]` inside a `conv`) is a fragile defeq
+rewrite where `rw`/`simp only` either fail or cascade-break the next `simp`.
+
+Toward #385.
+
+Co-authored-by: Claude Opus 4.8 <no-reply+claude-opus-4-8@anthropic.com>
