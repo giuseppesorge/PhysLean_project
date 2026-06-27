@@ -1,16 +1,18 @@
 refactor(Mathematics): remove erws from LieTrace
 
-Replace all six `erw` calls in
-Physlib/Mathematics/DataStructures/Matrix/LieTrace.lean with `rw`:
-- four are plain `erw`->`rw` swaps, normalizing a `star`/`↑` coercion via
-  `Unitary.coe_star` and an `algebraMap`/`ofReal` coercion via
-  `Complex.coe_algebraMap` so `rw` matches syntactically;
-- the remaining two are removed by restating the private, single-use local
-  helper `map_tsum` over a `RingHom` (`→+*`) instead of an `AddMonoidHom`
-  (`→+`), so `Matrix.map_pow`/`Matrix.map_smul` apply by plain `rw`.
+Replace four `erw` calls in
+Physlib/Mathematics/DataStructures/Matrix/LieTrace.lean with `rw`,
+normalizing coercions so `rw` matches syntactically:
+- `det_exp_of_blockTriangular_id`: the `← NormedSpace.exp_sum` erw was
+  unnecessary;
+- `det_exp` (x2): bridge `↑(star U)` vs `star ↑U` with `Unitary.coe_star`;
+- `det_exp_real`: bridge `algebraMap`/`ofReal` with `Complex.coe_algebraMap`,
+  dropping a now-redundant `simp_all`.
 
-No public statement is changed; only the private `map_tsum` helper's
-signature and proof-internal tactics. Builds clean.
+No statement is changed. The two remaining `erw`s in `exp_map_algebraMap`
+are deliberately left: removing them would require specializing the private
+helper `map_tsum` from `AddMonoidHom` to `RingHom` (the proof needs only
+additivity), weakening it for no benefit — better as a dedicated follow-up.
 
 Toward #385.
 
